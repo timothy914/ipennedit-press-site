@@ -41,7 +41,8 @@ def head(title, desc, path):
 <meta property="og:url" content="{DOMAIN}{path}">
 <meta property="og:image" content="{DOMAIN}/img/cover-the-frequency.jpg">
 <meta name="theme-color" content="#0F1E2D">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/EBGaramond-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
@@ -60,7 +61,7 @@ def header(active):
     )
     return f"""<header class="site-head">
   <div class="wrap">
-    <a class="mark" href="/" aria-label="iPennedIt Publishing home"><b><span>i</span>PennedIt</b><small>Publishing</small></a>
+    <a class="mark" href="/"><img src="/img/ipennedit-logo-ink.svg" alt="iPennedIt Publishing home" width="580" height="161"></a>
     <nav class="nav" aria-label="Main">
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <ul id="nav-list">{items}</ul>
@@ -75,6 +76,7 @@ FOOTER = f"""</main>
 <footer class="site-foot">
   <div class="wrap">
     <div>
+      <img class="foot-logo" src="/img/ipennedit-logo-ivory.svg" alt="iPennedIt Publishing" width="580" height="161" loading="lazy">
       <p class="colophon">Set in EB Garamond. Made by one hand, for the gathering of many.</p>
       <p>An independent press publishing writing that turns the reader inward first, and connecting writers ready to share their stories.</p>
     </div>

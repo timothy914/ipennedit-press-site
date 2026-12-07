@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_ëÎÓÈ_1" data-name="ëÎÓÈ 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680.31 680.31">
+  <defs>
+    <style>
+      .cls-1, .cls-2 {
+        fill: #231f20;
+      }
+
+      .cls-2 {
+        font-family: Cormorant-SemiBoldItalic, Cormorant;
+        font-size: 67.02px;
+        font-style: italic;
+        font-weight: 600;
+      }
+
+      .cls-3 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-4 {
+        letter-spacing: 0em;
+      }
+
+      .cls-5 {
+        letter-spacing: 0em;
+      }
+    </style>
+  </defs>
+  <g>
+    <path class="cls-1" d="M55.61,235.17l.53,24.83c0,2.23,1.81,4.03,4.03,4.03h45.06c2.23,0,4.03-1.8,4.03-4.03l-.53-24.83H55.61Z"/>
+    <path class="cls-1" d="M84.31,378.3c11.3-31.33,30.5-66.9,30.5-66.9-10.27-18.9-12.34-23.32-16.64-45.08h-30.94c-4.29,21.76-6.36,26.18-16.64,45.08,0,0,19.2,35.57,30.5,66.9-1.16.6-1.95,1.81-1.95,3.21,0,1.71,1.19,3.13,2.78,3.51v-65.79c-3.44-.41-6.11-3.33-6.11-6.89,0-3.82,3.08-6.91,6.89-6.94h0c3.81.03,6.9,3.12,6.9,6.94,0,3.56-2.67,6.48-6.12,6.89v65.79c1.6-.38,2.78-1.8,2.78-3.51C86.26,380.11,85.47,378.9,84.31,378.3Z"/>
+  </g>
+  <text class="cls-2" transform="translate(119.27 357.68)"><tspan x="0" y="0">i</tspan><tspan class="cls-3" x="16.55" y="0">P</tspan><tspan x="50" y="0">en</tspan><tspan class="cls-5" x="105.22" y="0">n</tspan><tspan class="cls-4" x="137.26" y="0">e</tspan><tspan x="160.45" y="0">dIt Publishi</tspan><tspan class="cls-4" x="445.09" y="0">n</tspan><tspan x="476.32" y="0">g</tspan></text>
+  <path class="cls-1" d="M89.1,385.02c162.99-3.38,328.51-3.3,491.5-.38,0,0,15.86.38,15.86.38l-15.86.38C417.61,388.32,252.09,388.4,89.1,385.02H89.1Z"/>
+</svg>
