@@ -5,13 +5,15 @@ Run:  python3 src/build.py
 Then commit and push. Cloudflare publishes the site/ folder.
 """
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import issue_signal
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 DOMAIN = "https://ipenneditpress.com"
 
 KINDLE_FREQUENCY = "https://www.amazon.com/dp/B0H7NWJTVX"
 KINDLE_BEGINNING = "https://www.amazon.com/dp/B0HFCYQGKM"
-SAMPLE_FREQUENCY = "https://spigimaster.gumroad.com/l/tdipmj"
 SP_SITE = "https://spigiproducts.com"
 
 NAV = [
@@ -161,7 +163,7 @@ HOME = f"""
       <p>Issue 1, <em>Signal</em>, is available now. Issue 2, <em>Liminal</em>, arrives Winter 2026.</p>
       <div class="ctas">
         <a class="btn btn-brass" href="/the-frequency/">Explore the journal</a>
-        <a class="btn" href="{SAMPLE_FREQUENCY}" target="_blank" rel="noopener">Read a free sample{EXT}</a>
+        <a class="btn" href="/the-frequency/signal/">Read the free preview</a>
       </div>
     </div>
   </div>
@@ -186,7 +188,7 @@ HOME = f"""
         <h3>The Frequency</h3>
         <p class="sub">Issue 1: Signal</p>
         <p>The opening issue of the journal's first season.</p>
-        <div class="ctas"><a class="btn" href="{KINDLE_FREQUENCY}" target="_blank" rel="noopener">Get it on Kindle{EXT}</a></div>
+        <div class="ctas"><a class="btn" href="/the-frequency/signal/">Read the preview</a><a class="btn" href="{KINDLE_FREQUENCY}" target="_blank" rel="noopener">Kindle{EXT}</a></div>
       </article>
       <article class="card reveal">
         <span class="status soon">Winter 2026</span>
@@ -282,9 +284,9 @@ FREQUENCY = f"""
     <ol class="issues">
       <li class="reveal">
         <span class="no">Issue 1</span>
-        <div><h3>Signal</h3><p>The first issue. Available now on Kindle, with a free sample.</p></div>
+        <div><h3>Signal</h3><p>The founding issue. Read <em>The Root</em> in full and the opening of every piece, free.</p></div>
         <div class="ctas" style="margin-top:0">
-          <a class="btn" href="{SAMPLE_FREQUENCY}" target="_blank" rel="noopener">Free sample{EXT}</a>
+          <a class="btn" href="/the-frequency/signal/">Free preview</a>
           <a class="btn btn-brass" href="{KINDLE_FREQUENCY}" target="_blank" rel="noopener">Kindle{EXT}</a>
         </div>
       </li>
@@ -400,6 +402,9 @@ PAGES = {
     "about/index.html": page("/about/", "About | iPennedIt Publishing",
                              "iPennedIt is an independent press for writing that turns the reader inward first, and a home for aspiring writers ready to share their stories.",
                              "about", ABOUT),
+    "the-frequency/signal/index.html": page("/the-frequency/signal/", "Signal | The Frequency, Issue 1 | Free Preview",
+        "Read The Root in full and the opening of every piece in Signal, the founding issue of The Frequency, a quarterly journal of depth and resonance.",
+        "frequency", issue_signal.body(signup)),
     "subscribed/index.html": page("/subscribed/", "You're on the list | iPennedIt Publishing",
                                   "Thank you for joining the iPennedIt mailing list.", "", SUBSCRIBED),
     "404.html": page("/404.html", "Page not found | iPennedIt Publishing", "Page not found.", "", NOT_FOUND),
@@ -413,7 +418,7 @@ for name, html in PAGES.items():
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 (SITE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ["/", "/the-frequency/", "/about/"])
+    + "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ["/", "/the-frequency/", "/the-frequency/signal/", "/about/"])
     + "</urlset>\n")
 (SITE / "_headers").write_text(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"

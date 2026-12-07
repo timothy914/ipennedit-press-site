@@ -80,3 +80,27 @@
     });
   });
 })();
+
+// Reading progress bar and share button (issue pages).
+(function () {
+  var bar = document.querySelector('.progress span');
+  if (bar) {
+    var update = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+  document.querySelectorAll('[data-share]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = location.origin + location.pathname + '#' + (btn.closest('article') || {}).id;
+      var data = { title: btn.dataset.title, text: btn.dataset.text, url: url };
+      if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+      var done = function () { var t = btn.textContent; btn.textContent = 'Link copied'; setTimeout(function () { btn.textContent = t; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('Copy this link:', url); });
+      else prompt('Copy this link:', url);
+    });
+  });
+})();
