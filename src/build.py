@@ -19,7 +19,8 @@ NAV = [
     ("/", "Home", "home"),
     ("/the-frequency/", "The Frequency", "frequency"),
     ("/#books", "Books", "books"),
-    ("/the-frequency/#reading-room", "Reading Room", "room"),
+    ("/#writers", "For Writers", "writers"),
+    ("/about/", "About", "about"),
 ]
 
 EXT = '<span class="sr-only"> (opens in a new tab)</span>'
@@ -75,11 +76,12 @@ FOOTER = f"""</main>
   <div class="wrap">
     <div>
       <p class="colophon">Set in EB Garamond. Made by one hand, for the gathering of many.</p>
-      <p>iPennedIt Publishing is the publishing imprint of <a href="{SP_SITE}" target="_blank" rel="noopener">Spigelmeyer Productions{EXT}</a>, a veteran-owned design studio and independent publisher.</p>
+      <p>An independent press publishing writing that turns the reader inward first, and connecting writers ready to share their stories.</p>
     </div>
     <ul aria-label="Footer">
       <li><a href="/the-frequency/">The Frequency</a></li>
       <li><a href="/#books">Books</a></li>
+      <li><a href="/about/">About</a></li>
       <li><a href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Stay on the Signal{EXT}</a></li>
       <li><a href="{SP_SITE}" target="_blank" rel="noopener">Spigelmeyer Productions{EXT}</a></li>
     </ul>
@@ -99,12 +101,12 @@ def page(path, title, desc, active, body):
 HOME = f"""
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">An imprint of Spigelmeyer Productions</p>
-    <h1>Books and journals written to return the reader to center.</h1>
-    <p class="lede read">iPennedIt Publishing is home to <em>The Frequency</em>, a quarterly journal of depth and resonance, and to books by Timothy Lee Spigelmeyer Jr.</p>
+    <p class="kicker">An independent press</p>
+    <h1>Publishing that turns the reader inward first.</h1>
+    <p class="lede read">iPennedIt publishes books and journals that begin within, and connects aspiring writers ready to share their own stories.</p>
     <div class="ctas">
       <a class="btn btn-brass" href="/the-frequency/">Enter The Frequency</a>
-      <a class="btn" href="#books">Browse the books</a>
+      <a class="btn" href="#writers">Share your story</a>
     </div>
   </div>
 </section>
@@ -154,6 +156,17 @@ HOME = f"""
         <p>An issue on thresholds and transformation.</p>
         <div class="ctas"><a class="btn" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Get notified{EXT}</a></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="writers" aria-labelledby="writers-h">
+  <div class="wrap">
+    <div class="read reveal">
+      <p class="kicker">For Writers &middot; Coming soon</p>
+      <h2 id="writers-h">Your story belongs in the world.</h2>
+      <p class="lede">iPennedIt is building a place for aspiring writers: guidance on writing, design and publishing, from first draft to finished book, and a path to share your story alongside ours.</p>
+      <div class="ctas"><a class="btn btn-brass" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Get notified{EXT}</a></div>
     </div>
   </div>
 </section>
@@ -252,6 +265,40 @@ FREQUENCY = f"""
 </section>
 """
 
+ABOUT = f"""
+<section class="hero">
+  <div class="wrap read">
+    <p class="kicker">About the press</p>
+    <h1>Inward first.</h1>
+    <p class="lede">iPennedIt is an independent press for writing that returns the reader to themselves before it turns them outward, and a home for writers who are ready to share their stories.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="what-h">
+  <div class="wrap">
+    <div class="read reveal">
+      <p class="kicker">What we publish</p>
+      <h2 id="what-h">Books and journals that begin within</h2>
+      <p>Our flagship is <a href="/the-frequency/"><em>The Frequency</em></a>, a quarterly journal of depth and resonance that pairs long-form articles with personal testimony. Alongside it, the press publishes books on memoir, reflection and personal development.</p>
+      <hr class="rule">
+      <p class="kicker">For writers</p>
+      <h2>A path to publication</h2>
+      <p>Every story carries something only its writer can give. iPennedIt is building resources and a community to help aspiring writers take theirs from first draft to finished book.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" aria-labelledby="founder-h">
+  <div class="wrap">
+    <div class="read reveal">
+      <p class="kicker">From the founder</p>
+      <h2 id="founder-h">Timothy Lee Spigelmeyer Jr.</h2>
+      <p>iPennedIt was founded by Timothy Lee Spigelmeyer Jr., a U.S. Navy veteran, designer and author, and is part of <a href="{SP_SITE}" target="_blank" rel="noopener">Spigelmeyer Productions{EXT}</a>.</p>
+    </div>
+  </div>
+</section>
+"""
+
 NOT_FOUND = """
 <section class="hero">
   <div class="wrap read">
@@ -265,11 +312,14 @@ NOT_FOUND = """
 
 PAGES = {
     "index.html": page("/", "iPennedIt Publishing | Books & The Frequency",
-                       "iPennedIt Publishing, the imprint of Spigelmeyer Productions: The Frequency, a quarterly journal of depth and resonance, and books by Timothy Lee Spigelmeyer Jr.",
+                       "iPennedIt is an independent press publishing books and journals that turn the reader inward first, including The Frequency, and connecting aspiring writers ready to share their stories.",
                        "home", HOME),
     "the-frequency/index.html": page("/the-frequency/", "The Frequency | A Quarterly Journal of Depth & Resonance",
                                      "The Frequency pairs long-form articles with personal testimony, tracing where the world's wisdom traditions meet. Published by iPennedIt Publishing.",
                                      "frequency", FREQUENCY),
+    "about/index.html": page("/about/", "About | iPennedIt Publishing",
+                             "iPennedIt is an independent press for writing that turns the reader inward first, and a home for aspiring writers ready to share their stories.",
+                             "about", ABOUT),
     "404.html": page("/404.html", "Page not found | iPennedIt Publishing", "Page not found.", "", NOT_FOUND),
 }
 
@@ -281,7 +331,7 @@ for name, html in PAGES.items():
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 (SITE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ["/", "/the-frequency/"])
+    + "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ["/", "/the-frequency/", "/about/"])
     + "</urlset>\n")
 (SITE / "_headers").write_text(
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
