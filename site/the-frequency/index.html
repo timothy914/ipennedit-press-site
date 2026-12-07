@@ -76,7 +76,7 @@
       <li class="reveal">
         <span class="no">Issue 2</span>
         <div><h3>Liminal</h3><p>Thresholds and transformation. Arriving Winter 2026.</p></div>
-        <div class="ctas" style="margin-top:0"><a class="btn" href="https://spigiproducts.com/publications" target="_blank" rel="noopener">Get notified<span class="sr-only"> (opens in a new tab)</span></a></div>
+        <div class="ctas" style="margin-top:0"><a class="btn" href="#join">Get notified</a></div>
       </li>
     </ol>
   </div>
@@ -106,8 +106,39 @@
     </ul>
     <div class="read reveal" style="margin-top:2.5rem">
       <p>Not a member? Every issue will open with a free preview for all readers.</p>
-      <div class="ctas"><a class="btn btn-brass" href="https://spigiproducts.com/publications" target="_blank" rel="noopener">Be first to join<span class="sr-only"> (opens in a new tab)</span></a></div>
+      <div class="ctas"><a class="btn btn-brass" href="#join">Be first to join</a></div>
     </div>
+  </div>
+</section>
+
+<section class="section cream signup" id="join" aria-labelledby="join-h">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">The Mailing List</p>
+      <h2 id="join-h">Never miss an issue.</h2>
+      <p class="lede">Get word the moment each new issue of The Frequency is published, and be first in line when the Reading Room opens.</p>
+    </div>
+    <form class="form reveal" action="/api/subscribe" method="post" data-signup novalidate>
+      <div class="field">
+        <label for="su-name">First name <span class="opt">(optional)</span></label>
+        <input id="su-name" name="name" type="text" autocomplete="given-name" maxlength="120">
+      </div>
+      <div class="field">
+        <label for="su-email">Email address</label>
+        <input id="su-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="su-email-err">
+        <p class="field-err" id="su-email-err" hidden></p>
+      </div>
+      <fieldset class="field">
+        <legend>I'm interested as a</legend>
+        <div class="choices"><label class="choice"><input type="radio" name="interest" value="reader" checked> <span>Reader</span></label><label class="choice"><input type="radio" name="interest" value="writer"> <span>Writer</span></label><label class="choice"><input type="radio" name="interest" value="both"> <span>Both</span></label></div>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label for="su-website">Leave this empty</label><input id="su-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="t" value="">
+      <input type="hidden" name="page" value="">
+      <button class="btn btn-brass" type="submit">Join the list</button>
+      <p class="form-note">New issues, new books and publishing news. No spam, and you can ask to be removed any time.</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
@@ -121,7 +152,7 @@
       <li><a href="/the-frequency/">The Frequency</a></li>
       <li><a href="/#books">Books</a></li>
       <li><a href="/about/">About</a></li>
-      <li><a href="https://spigiproducts.com/publications" target="_blank" rel="noopener">Stay on the Signal<span class="sr-only"> (opens in a new tab)</span></a></li>
+      <li><a href="/#join">Join the mailing list</a></li>
       <li><a href="https://spigiproducts.com" target="_blank" rel="noopener">Spigelmeyer Productions<span class="sr-only"> (opens in a new tab)</span></a></li>
     </ul>
     <p class="legal">&copy; 2026 iPennedIt Publishing &middot; A Spigelmeyer Productions imprint</p>

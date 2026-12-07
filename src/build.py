@@ -13,7 +13,6 @@ KINDLE_FREQUENCY = "https://www.amazon.com/dp/B0H7NWJTVX"
 KINDLE_BEGINNING = "https://www.amazon.com/dp/B0HFCYQGKM"
 SAMPLE_FREQUENCY = "https://spigimaster.gumroad.com/l/tdipmj"
 SP_SITE = "https://spigiproducts.com"
-SP_SUBSCRIBE = "https://spigiproducts.com/publications"
 
 NAV = [
     ("/", "Home", "home"),
@@ -83,7 +82,7 @@ FOOTER = f"""</main>
       <li><a href="/the-frequency/">The Frequency</a></li>
       <li><a href="/#books">Books</a></li>
       <li><a href="/about/">About</a></li>
-      <li><a href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Stay on the Signal{EXT}</a></li>
+      <li><a href="/#join">Join the mailing list</a></li>
       <li><a href="{SP_SITE}" target="_blank" rel="noopener">Spigelmeyer Productions{EXT}</a></li>
     </ul>
     <p class="legal">&copy; 2026 iPennedIt Publishing &middot; A Spigelmeyer Productions imprint</p>
@@ -92,6 +91,45 @@ FOOTER = f"""</main>
 <script src="/js/site.js" defer></script>
 </body>
 </html>
+"""
+
+
+def signup(heading, lede, dark=True, default="reader"):
+    """The mailing-list form. Posts to the site Worker at /api/subscribe."""
+    def radio(val, label):
+        checked = " checked" if val == default else ""
+        return f'<label class="choice"><input type="radio" name="interest" value="{val}"{checked}> <span>{label}</span></label>'
+    return f"""
+<section class="section {'dark' if dark else 'cream'} signup" id="join" aria-labelledby="join-h">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="kicker">The Mailing List</p>
+      <h2 id="join-h">{heading}</h2>
+      <p class="lede">{lede}</p>
+    </div>
+    <form class="form reveal" action="/api/subscribe" method="post" data-signup novalidate>
+      <div class="field">
+        <label for="su-name">First name <span class="opt">(optional)</span></label>
+        <input id="su-name" name="name" type="text" autocomplete="given-name" maxlength="120">
+      </div>
+      <div class="field">
+        <label for="su-email">Email address</label>
+        <input id="su-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="su-email-err">
+        <p class="field-err" id="su-email-err" hidden></p>
+      </div>
+      <fieldset class="field">
+        <legend>I'm interested as a</legend>
+        <div class="choices">{radio("reader","Reader")}{radio("writer","Writer")}{radio("both","Both")}</div>
+      </fieldset>
+      <div class="hp" aria-hidden="true"><label for="su-website">Leave this empty</label><input id="su-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="t" value="">
+      <input type="hidden" name="page" value="">
+      <button class="btn btn-brass" type="submit">Join the list</button>
+      <p class="form-note">New issues, new books and publishing news. No spam, and you can ask to be removed any time.</p>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 """
 
 
@@ -155,7 +193,7 @@ HOME = f"""
         <h3>The Frequency</h3>
         <p class="sub">Issue 2: Liminal</p>
         <p>An issue on thresholds and transformation.</p>
-        <div class="ctas"><a class="btn" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Get notified{EXT}</a></div>
+        <div class="ctas"><a class="btn" href="#join">Get notified</a></div>
       </article>
     </div>
   </div>
@@ -167,7 +205,7 @@ HOME = f"""
       <p class="kicker">For Writers &middot; Coming soon</p>
       <h2 id="writers-h">Your story belongs in the world.</h2>
       <p class="lede">iPennedIt is building a place for aspiring writers: guidance on writing, design and publishing, from first draft to finished book, and a path to share your story alongside ours.</p>
-      <div class="ctas"><a class="btn btn-brass" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Get notified{EXT}</a></div>
+      <div class="ctas"><a class="btn btn-brass" href="#join">Get notified</a></div>
     </div>
   </div>
 </section>
@@ -183,7 +221,8 @@ HOME = f"""
     </div>
   </div>
 </section>
-"""
+""" + signup("Stay close to the work.",
+             "Be the first to hear when a new issue of The Frequency is published, when a new book arrives, and when our resources for writers open.")
 
 FREQUENCY = f"""
 <section class="hero">
@@ -230,7 +269,7 @@ FREQUENCY = f"""
       <li class="reveal">
         <span class="no">Issue 2</span>
         <div><h3>Liminal</h3><p>Thresholds and transformation. Arriving Winter 2026.</p></div>
-        <div class="ctas" style="margin-top:0"><a class="btn" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Get notified{EXT}</a></div>
+        <div class="ctas" style="margin-top:0"><a class="btn" href="#join">Get notified</a></div>
       </li>
     </ol>
   </div>
@@ -260,11 +299,12 @@ FREQUENCY = f"""
     </ul>
     <div class="read reveal" style="margin-top:2.5rem">
       <p>Not a member? Every issue will open with a free preview for all readers.</p>
-      <div class="ctas"><a class="btn btn-brass" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Be first to join{EXT}</a></div>
+      <div class="ctas"><a class="btn btn-brass" href="#join">Be first to join</a></div>
     </div>
   </div>
 </section>
-"""
+""" + signup("Never miss an issue.",
+             "Get word the moment each new issue of The Frequency is published, and be first in line when the Reading Room opens.", dark=False)
 
 ABOUT = f"""
 <section class="hero">
@@ -300,6 +340,23 @@ ABOUT = f"""
 </section>
 """
 
+SUBSCRIBED = """
+<section class="hero">
+  <div class="wrap read">
+    <p class="kicker">The Mailing List</p>
+    <h1>You're on the list.</h1>
+    <p class="lede">Thank you for joining. We'll write when there's a new issue, a new book or news for writers.</p>
+    <div class="ctas"><a class="btn btn-brass" href="/the-frequency/">Explore The Frequency</a><a class="btn" href="/">Home</a></div>
+  </div>
+</section>
+<script>
+if (location.search.indexOf('error=1') > -1) {
+  document.querySelector('h1').textContent = 'Something went wrong.';
+  document.querySelector('.lede').innerHTML = 'We could not add you just now. Please <a href="/#join">try again</a> in a moment.';
+}
+</script>
+"""
+
 NOT_FOUND = """
 <section class="hero">
   <div class="wrap read">
@@ -321,6 +378,8 @@ PAGES = {
     "about/index.html": page("/about/", "About | iPennedIt Publishing",
                              "iPennedIt is an independent press for writing that turns the reader inward first, and a home for aspiring writers ready to share their stories.",
                              "about", ABOUT),
+    "subscribed/index.html": page("/subscribed/", "You're on the list | iPennedIt Publishing",
+                                  "Thank you for joining the iPennedIt mailing list.", "", SUBSCRIBED),
     "404.html": page("/404.html", "Page not found | iPennedIt Publishing", "Page not found.", "", NOT_FOUND),
 }
 

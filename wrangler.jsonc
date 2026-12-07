@@ -1,10 +1,22 @@
 {
-  // Cloudflare Worker that serves the static site in ./site
+  // Cloudflare Worker for ipenneditpress.com:
+  // serves the static site in ./site and handles the mailing-list form (worker/index.js).
   "name": "ipennedit-press-site",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // Email Sending (spigiproducts.com is onboarded). Restricted to one sender and one recipient.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["forms@spigiproducts.com"],
+      "allowed_destination_addresses": ["customerservice@spigiproducts.com"]
+    }
+  ]
 }
