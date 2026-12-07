@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Builds every page in site/ from the shared header, nav and footer below.
+
+Run:  python3 src/build.py
+Then commit and push. Cloudflare Pages publishes the site/ folder.
+"""
+from pathlib import Path
+
+SITE = Path(__file__).resolve().parent.parent / "site"
+DOMAIN = "https://ipenneditpress.com"
+
+KINDLE_FREQUENCY = "https://www.amazon.com/dp/B0H7NWJTVX"
+KINDLE_BEGINNING = "https://www.amazon.com/dp/B0HFCYQGKM"
+SAMPLE_FREQUENCY = "https://spigimaster.gumroad.com/l/tdipmj"
+SP_SITE = "https://spigiproducts.com"
+SP_SUBSCRIBE = "https://spigiproducts.com/publications"
+
+NAV = [
+    ("/", "Home", "home"),
+    ("/the-frequency/", "The Frequency", "frequency"),
+    ("/#books", "Books", "books"),
+    ("/the-frequency/#reading-room", "Reading Room", "room"),
+]
+
+EXT = '<span class="sr-only"> (opens in a new tab)</span>'
+
+
+def head(title, desc, path):
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{DOMAIN}{path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{DOMAIN}{path}">
+<meta property="og:image" content="{DOMAIN}/img/cover-the-frequency.jpg">
+<meta name="theme-color" content="#0F1E2D">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/EBGaramond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+"""
+
+
+def header(active):
+    cur = ' aria-current="page"'
+    items = "".join(
+        f'<li><a href="{href}"{cur if key == active else ""}>{label}</a></li>'
+        for href, label, key in NAV
+    )
+    return f"""<header class="site-head">
+  <div class="wrap">
+    <a class="mark" href="/" aria-label="iPennedIt Publishing home"><b><span>i</span>PennedIt</b><small>Publishing</small></a>
+    <nav class="nav" aria-label="Main">
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button>
+      <ul id="nav-list">{items}</ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+"""
+
+
+FOOTER = f"""</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <p class="colophon">Set in EB Garamond. Made by one hand, for the gathering of many.</p>
+      <p>iPennedIt Publishing is the publishing imprint of <a href="{SP_SITE}" target="_blank" rel="noopener">Spigelmeyer Productions{EXT}</a>, a veteran-owned design studio and independent publisher.</p>
+    </div>
+    <ul aria-label="Footer">
+      <li><a href="/the-frequency/">The Frequency</a></li>
+      <li><a href="/#books">Books</a></li>
+      <li><a href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Stay on the Signal{EXT}</a></li>
+      <li><a href="{SP_SITE}" target="_blank" rel="noopener">Spigelmeyer Productions{EXT}</a></li>
+    </ul>
+    <p class="legal">&copy; 2026 iPennedIt Publishing &middot; A Spigelmeyer Productions imprint</p>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>
+"""
+
+
+def page(path, title, desc, active, body):
+    return head(title, desc, path) + header(active) + body + FOOTER
+
+
+HOME = f"""
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">An imprint of Spigelmeyer Productions</p>
+    <h1>Books and journals written to return the reader to center.</h1>
+    <p class="lede read">iPennedIt Publishing is home to <em>The Frequency</em>, a quarterly journal of depth and resonance, and to books by Timothy Lee Spigelmeyer Jr.</p>
+    <div class="ctas">
+      <a class="btn btn-brass" href="/the-frequency/">Enter The Frequency</a>
+      <a class="btn" href="#books">Browse the books</a>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" aria-labelledby="freq-h">
+  <div class="wrap split">
+    <div class="split-media reveal"><img class="cover" src="/img/cover-the-frequency.jpg" alt="Cover of The Frequency, Issue 1: Signal" width="600" height="795"></div>
+    <div class="reveal">
+      <p class="kicker">The Journal</p>
+      <h2 id="freq-h">The Frequency</h2>
+      <p class="sub">A Quarterly Journal of Depth &amp; Resonance</p>
+      <p>Each issue pairs long-form articles with personal testimony, tracing where the world's wisdom traditions meet, and naming honestly where they part.</p>
+      <p>Issue 1, <em>Signal</em>, is available now. Issue 2, <em>Liminal</em>, arrives Winter 2026.</p>
+      <div class="ctas">
+        <a class="btn btn-brass" href="/the-frequency/">Explore the journal</a>
+        <a class="btn" href="{SAMPLE_FREQUENCY}" target="_blank" rel="noopener">Read a free sample{EXT}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" id="books" aria-labelledby="books-h">
+  <div class="wrap">
+    <p class="kicker">The List</p>
+    <h2 id="books-h">Books &amp; Issues</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <img class="cover" src="/img/cover-in-the-beginning.jpg" alt="Cover of In The Beginning: A Return to Center by Timothy Lee Spigelmeyer Jr." loading="lazy">
+        <span class="status">Available now</span>
+        <h3>In The Beginning</h3>
+        <p class="sub">A Return to Center</p>
+        <p>A memoir by Timothy Lee Spigelmeyer Jr.</p>
+        <div class="ctas"><a class="btn" href="{KINDLE_BEGINNING}" target="_blank" rel="noopener">Get it on Kindle{EXT}</a></div>
+      </article>
+      <article class="card reveal">
+        <img class="cover" src="/img/cover-the-frequency.jpg" alt="Cover of The Frequency, Issue 1: Signal" loading="lazy">
+        <span class="status">Available now</span>
+        <h3>The Frequency</h3>
+        <p class="sub">Issue 1: Signal</p>
+        <p>The opening issue of the journal's first season.</p>
+        <div class="ctas"><a class="btn" href="{KINDLE_FREQUENCY}" target="_blank" rel="noopener">Get it on Kindle{EXT}</a></div>
+      </article>
+      <article class="card reveal">
+        <span class="status soon">Winter 2026</span>
+        <h3>The Frequency</h3>
+        <p class="sub">Issue 2: Liminal</p>
+        <p>An issue on thresholds and transformation.</p>
+        <div class="ctas"><a class="btn" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Get notified{EXT}</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section center" aria-labelledby="room-h">
+  <div class="wrap">
+    <div class="read reveal">
+      <p class="kicker">Coming soon</p>
+      <h2 id="room-h">The Reading Room</h2>
+      <hr class="rule">
+      <p class="lede">The Frequency is becoming an interactive journal. Members will read every issue in full here, with narration, video and the complete archive. Everyone can read a preview of each issue.</p>
+      <div class="ctas" style="justify-content:center"><a class="btn btn-brass" href="/the-frequency/#reading-room">Learn about membership</a></div>
+    </div>
+  </div>
+</section>
+"""
+
+FREQUENCY = f"""
+<section class="hero">
+  <div class="wrap split">
+    <div class="split-media"><img class="cover" src="/img/cover-the-frequency.jpg" alt="Cover of The Frequency, Issue 1: Signal" width="600" height="795"></div>
+    <div>
+      <p class="kicker">iPennedIt Publishing</p>
+      <h1>The Frequency</h1>
+      <p class="sub">A Quarterly Journal of Depth &amp; Resonance</p>
+      <p class="lede">Long-form articles and personal testimony, woven together across seasons, on what it means to return to center.</p>
+      <p class="note">ISSN registered with the Library of Congress.</p>
+      <div class="ctas">
+        <a class="btn btn-brass" href="#issues">See the issues</a>
+        <a class="btn" href="#reading-room">The Reading Room</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="read reveal">
+      <p class="kicker">About the journal</p>
+      <h2 id="about-h">Where the traditions meet</h2>
+      <p>The Frequency follows a single question through the world's wisdom traditions, issue by issue. Each article is paired with testimony, so ideas are always met by lived experience.</p>
+      <p>The journal holds itself to a simple standard: where traditions truly converge, show it; where they differ, say so plainly; and honor every practitioner, whatever their path.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section cream" id="issues" aria-labelledby="issues-h">
+  <div class="wrap">
+    <p class="kicker">Season One</p>
+    <h2 id="issues-h">The Issues</h2>
+    <ol class="issues">
+      <li class="reveal">
+        <span class="no">Issue 1</span>
+        <div><h3>Signal</h3><p>The first issue. Available now on Kindle, with a free sample.</p></div>
+        <div class="ctas" style="margin-top:0">
+          <a class="btn" href="{SAMPLE_FREQUENCY}" target="_blank" rel="noopener">Free sample{EXT}</a>
+          <a class="btn btn-brass" href="{KINDLE_FREQUENCY}" target="_blank" rel="noopener">Kindle{EXT}</a>
+        </div>
+      </li>
+      <li class="reveal">
+        <span class="no">Issue 2</span>
+        <div><h3>Liminal</h3><p>Thresholds and transformation. Arriving Winter 2026.</p></div>
+        <div class="ctas" style="margin-top:0"><a class="btn" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Get notified{EXT}</a></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-label="Inside the journal">
+  <div class="wrap">
+    <figure class="spread reveal">
+      <img src="/img/frequency-spread.jpg" alt="Inside The Frequency, Issue 1: Signal" width="1400" height="1076" loading="lazy">
+      <figcaption>Inside Issue 1 &middot; Signal</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section dark" id="reading-room" aria-labelledby="room-h">
+  <div class="wrap">
+    <div class="read reveal">
+      <p class="kicker">Membership &middot; Coming soon</p>
+      <h2 id="room-h">The Reading Room</h2>
+      <p class="lede">The Frequency is becoming an interactive journal, read in full by members here at iPennedIt Publishing.</p>
+    </div>
+    <ul class="perks reveal">
+      <li><strong>Every issue in full</strong><span>Articles and testimonies, designed to be read on any screen.</span></li>
+      <li><strong>Narration</strong><span>Listen to each piece read aloud.</span></li>
+      <li><strong>The Inner Thread</strong><span>Video episodes paired with each issue's themes.</span></li>
+      <li><strong>The archive</strong><span>Every past issue, always available to members.</span></li>
+    </ul>
+    <div class="read reveal" style="margin-top:2.5rem">
+      <p>Not a member? Every issue will open with a free preview for all readers.</p>
+      <div class="ctas"><a class="btn btn-brass" href="{SP_SUBSCRIBE}" target="_blank" rel="noopener">Be first to join{EXT}</a></div>
+    </div>
+  </div>
+</section>
+"""
+
+NOT_FOUND = """
+<section class="hero">
+  <div class="wrap read">
+    <p class="kicker">Page not found</p>
+    <h1>This page has drifted off the signal.</h1>
+    <p class="lede">The page you were looking for isn't here. Return to the beginning, or visit the journal.</p>
+    <div class="ctas"><a class="btn btn-brass" href="/">Home</a><a class="btn" href="/the-frequency/">The Frequency</a></div>
+  </div>
+</section>
+"""
+
+PAGES = {
+    "index.html": page("/", "iPennedIt Publishing | Books & The Frequency",
+                       "iPennedIt Publishing, the imprint of Spigelmeyer Productions: The Frequency, a quarterly journal of depth and resonance, and books by Timothy Lee Spigelmeyer Jr.",
+                       "home", HOME),
+    "the-frequency/index.html": page("/the-frequency/", "The Frequency | A Quarterly Journal of Depth & Resonance",
+                                     "The Frequency pairs long-form articles with personal testimony, tracing where the world's wisdom traditions meet. Published by iPennedIt Publishing.",
+                                     "frequency", FREQUENCY),
+    "404.html": page("/404.html", "Page not found | iPennedIt Publishing", "Page not found.", "", NOT_FOUND),
+}
+
+for name, html in PAGES.items():
+    out = SITE / name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(html, encoding="utf-8")
+
+(SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
+(SITE / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{DOMAIN}{p}</loc></url>\n" for p in ["/", "/the-frequency/"])
+    + "</urlset>\n")
+(SITE / "_headers").write_text(
+    "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n"
+    "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+print("Built:", ", ".join(PAGES))
