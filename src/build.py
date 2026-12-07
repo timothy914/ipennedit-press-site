@@ -2,7 +2,7 @@
 """Builds every page in site/ from the shared header, nav and footer below.
 
 Run:  python3 src/build.py
-Then commit and push. Cloudflare Pages publishes the site/ folder.
+Then commit and push. Cloudflare publishes the site/ folder.
 """
 from pathlib import Path
 
